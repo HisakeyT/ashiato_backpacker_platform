@@ -82,8 +82,67 @@ func TestPlanRecordRejectsForeignRecordAndInvalidMealType(t *testing.T) {
 	if err := uc.Delete(2, 1, 3, 8, model.RecordMeal); !errors.Is(err, model.ErrPlanRecordNotFound) {
 		t.Fatalf("foreign record error = %v", err)
 	}
-	badType := "brunch"
-	if _, err := uc.Create(2, 1, 3, model.RecordMeal, RecordInput{Name: "昼食", MealType: &badType}); !errors.Is(err, model.ErrInvalidPlanRecord) {
+	badType := model.MealType("brunch")
+	if _, err := uc.Create(2, 1, 3, model.RecordMeal, RecordInput{Name: "昼食", MealType: &badType}); !errors.Is(
+		err, model.ErrInvalidPlanRecord,
+	) {
 		t.Fatalf("invalid meal type error = %v", err)
+	}
+}
+
+func TestPlanRecordAcceptsMealTypes(t *testing.T) {
+	breakfast, lunch, dinner := model.MealTypeBreakfast, model.MealTypeLunch, model.MealTypeDinner
+	snack, other := model.MealTypeSnack, model.MealTypeOther
+	tests := []struct {
+		name     string
+		mealType *model.MealType
+	}{
+		{name: "unspecified"},
+		{name: "breakfast", mealType: &breakfast},
+		{name: "lunch", mealType: &lunch},
+		{name: "dinner", mealType: &dinner},
+		{name: "snack", mealType: &snack},
+		{name: "other", mealType: &other},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			records := &recordRepo{}
+			uc := NewPlanRecordUsecase(
+				recordTravelRepo{&model.Travel{ID: 1, UserID: 2}},
+				recordPlanRepo{plan: &model.TravelPlan{ID: 3, TravelID: 1}}, records,
+			)
+			record, err := uc.Create(2, 1, 3, model.RecordMeal, RecordInput{Name: "食事", MealType: tt.mealType})
+			if err != nil {
+				t.Fatalf("create meal: %v", err)
+			}
+			if records.created != record || record.MealType != tt.mealType {
+				t.Fatalf("saved record = %+v", records.created)
+			}
+		})
+	}
+}
+
+func TestValidateRecordRejectsMealTypes(t *testing.T) {
+	lunch := model.MealTypeLunch
+	empty := model.MealType("")
+	unknown := model.MealType("brunch")
+	tests := []struct {
+		name     string
+		kind     model.RecordKind
+		mealType *model.MealType
+	}{
+		{name: "empty meal type", kind: model.RecordMeal, mealType: &empty},
+		{name: "unknown meal type", kind: model.RecordMeal, mealType: &unknown},
+		{name: "sightseeing with meal type", kind: model.RecordSightseeing, mealType: &lunch},
+		{name: "stay with meal type", kind: model.RecordStay, mealType: &lunch},
+		{name: "other with meal type", kind: model.RecordOther, mealType: &lunch},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := validateRecord(tt.kind, &model.PlanRecord{Name: "記録", MealType: tt.mealType})
+			if !errors.Is(err, model.ErrInvalidPlanRecord) {
+				t.Fatalf("validation error = %v", err)
+			}
+		})
 	}
 }

@@ -20,14 +20,14 @@ func NewPlanRecordUsecase(travels TravelRepository, plans repository.TravelPlanR
 
 type RecordInput struct {
 	Name         string
-	MealType     *string
+	MealType     *model.MealType
 	LocationText *string
 	MapURL       *string
 }
 
 type RecordPatch struct {
 	Name         *string
-	MealType     **string
+	MealType     **model.MealType
 	LocationText **string
 	MapURL       **string
 }
@@ -40,24 +40,12 @@ func validMapURL(value *string) bool {
 	return err == nil && (u.Scheme == "https" || u.Scheme == "http") && u.Host != "" && u.User == nil
 }
 
-func validMealType(value *string) bool {
-	if value == nil {
-		return true
-	}
-	switch *value {
-	case "breakfast", "lunch", "dinner", "snack", "other":
-		return true
-	default:
-		return false
-	}
-}
-
 func validateRecord(kind model.RecordKind, record *model.PlanRecord) error {
 	if !kind.Valid() || strings.TrimSpace(record.Name) == "" || !validMapURL(record.MapURL) {
 		return model.ErrInvalidPlanRecord
 	}
 	if kind == model.RecordMeal {
-		if !validMealType(record.MealType) {
+		if record.MealType != nil && !record.MealType.Valid() {
 			return model.ErrInvalidPlanRecord
 		}
 	} else if record.MealType != nil {
