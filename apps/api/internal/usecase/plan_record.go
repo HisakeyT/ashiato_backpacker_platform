@@ -1,7 +1,6 @@
 package usecase
 
 import (
-	"net/url"
 	"strings"
 
 	"github.com/HisakeyT/backpacker-platform/internal/model"
@@ -30,28 +29,6 @@ type RecordPatch struct {
 	MealType     **model.MealType
 	LocationText **string
 	MapURL       **string
-}
-
-func validMapURL(value *string) bool {
-	if value == nil {
-		return true
-	}
-	u, err := url.Parse(*value)
-	return err == nil && (u.Scheme == "https" || u.Scheme == "http") && u.Host != "" && u.User == nil
-}
-
-func validateRecord(kind model.RecordKind, record *model.PlanRecord) error {
-	if !kind.Valid() || strings.TrimSpace(record.Name) == "" || !validMapURL(record.MapURL) {
-		return model.ErrInvalidPlanRecord
-	}
-	if kind == model.RecordMeal {
-		if record.MealType != nil && !record.MealType.Valid() {
-			return model.ErrInvalidPlanRecord
-		}
-	} else if record.MealType != nil {
-		return model.ErrInvalidPlanRecord
-	}
-	return nil
 }
 
 func (uc *PlanRecordUsecase) plan(userID, travelID, planID uint, public bool) error {
@@ -91,7 +68,7 @@ func (uc *PlanRecordUsecase) Create(userID, travelID, planID uint, kind model.Re
 		return nil, err
 	}
 	record := &model.PlanRecord{TravelPlanID: planID, Name: strings.TrimSpace(input.Name), MealType: input.MealType, LocationText: input.LocationText, MapURL: input.MapURL}
-	if err := validateRecord(kind, record); err != nil {
+	if err := record.Validate(kind); err != nil {
 		return nil, err
 	}
 	if err := uc.records.Create(kind, record); err != nil {
@@ -123,7 +100,7 @@ func (uc *PlanRecordUsecase) Update(userID, travelID, planID, id uint, kind mode
 	if patch.MapURL != nil {
 		record.MapURL = *patch.MapURL
 	}
-	if err := validateRecord(kind, record); err != nil {
+	if err := record.Validate(kind); err != nil {
 		return nil, err
 	}
 	if err := uc.records.Update(kind, record); err != nil {

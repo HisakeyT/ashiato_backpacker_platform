@@ -139,7 +139,7 @@ func TestValidateRecordRejectsMealTypes(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := validateRecord(tt.kind, &model.PlanRecord{Name: "記録", MealType: tt.mealType})
+			err := (model.PlanRecord{Name: "記録", MealType: tt.mealType}).Validate(tt.kind)
 			if !errors.Is(err, model.ErrInvalidPlanRecord) {
 				t.Fatalf("validation error = %v", err)
 			}
