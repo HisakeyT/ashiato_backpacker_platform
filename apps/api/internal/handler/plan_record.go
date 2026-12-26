@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 
 	"github.com/HisakeyT/backpacker-platform/internal/model"
@@ -56,47 +57,90 @@ func recordResponse(record model.PlanRecord) gin.H {
 	}
 }
 
-func readRecordBody(c *gin.Context, kind model.RecordKind, create bool) (usecase.RecordInput, usecase.RecordPatch, bool) {
+// recordBody は作成・更新リクエストの共通の読み取り結果を保持する。
+// 任意項目はJSONのキーがない場合（変更しない）、値がnullの場合（削除）、
+// 文字列が指定された場合（設定）を区別するため、二重ポインタで保持する。
+type recordBody struct {
+	Name         *string
+	LocationText **string
+	MapURL       **string
+	MealType     **model.MealType
+}
+
+// readRecordBody はリクエストのJSONを読み取り、共通のリクエスト型に変換する。
+// 読み取りや検証に失敗した場合は、400レスポンスを返す。
+func readRecordBody(c *gin.Context, kind model.RecordKind) (recordBody, bool) {
 	var fields map[string]json.RawMessage
 	if err := c.ShouldBindJSON(&fields); err != nil || fields == nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request"})
-		return usecase.RecordInput{}, usecase.RecordPatch{}, false
+		return recordBody{}, false
 	}
-	input := usecase.RecordInput{}
-	patch := usecase.RecordPatch{}
+	body, err := parseRecordBody(fields, kind)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return recordBody{}, false
+	}
+	return body, true
+}
+
+// parseRecordBody はフィールド名・値の型・レコード種別を検証し、共通のリクエスト型に変換する。
+// 任意項目は二重ポインタで、未指定・null・文字列を区別する。
+func parseRecordBody(fields map[string]json.RawMessage, kind model.RecordKind) (recordBody, error) {
+	body := recordBody{}
 	for key, raw := range fields {
 		var value *string
 		if err := json.Unmarshal(raw, &value); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request"})
-			return input, patch, false
+			return body, errors.New("invalid request")
 		}
 		switch key {
 		case "name":
 			if value == nil {
-				c.JSON(http.StatusBadRequest, gin.H{"error": "invalid name"})
-				return input, patch, false
+				return body, errors.New("invalid name")
 			}
-			input.Name, patch.Name = *value, value
+			body.Name = value
 		case "location_text":
-			input.LocationText, patch.LocationText = value, &value
+			body.LocationText = &value
 		case "map_url":
-			input.MapURL, patch.MapURL = value, &value
+			body.MapURL = &value
 		case "meal_type":
 			if kind != model.RecordMeal {
-				c.JSON(http.StatusBadRequest, gin.H{"error": "invalid meal_type"})
-				return input, patch, false
+				return body, errors.New("invalid meal_type")
 			}
-			input.MealType, patch.MealType = value, &value
+			mealType := (*model.MealType)(value)
+			body.MealType = &mealType
 		default:
-			c.JSON(http.StatusBadRequest, gin.H{"error": "unknown field"})
-			return input, patch, false
+			return body, errors.New("unknown field")
 		}
 	}
-	if create && patch.Name == nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "name is required"})
-		return input, patch, false
+	return body, nil
+}
+
+// createInput は名前が指定されていることを確認し、作成用の入力を組み立てる。
+func (body recordBody) createInput() (usecase.RecordInput, error) {
+	if body.Name == nil {
+		return usecase.RecordInput{}, errors.New("name is required")
 	}
-	return input, patch, true
+	input := usecase.RecordInput{Name: *body.Name}
+	if body.LocationText != nil {
+		input.LocationText = *body.LocationText
+	}
+	if body.MapURL != nil {
+		input.MapURL = *body.MapURL
+	}
+	if body.MealType != nil {
+		input.MealType = *body.MealType
+	}
+	return input, nil
+}
+
+// updateInput は未指定・null・値の区別を保持して、更新用の入力を組み立てる。
+func (body recordBody) updateInput() usecase.RecordPatch {
+	return usecase.RecordPatch{
+		Name:         body.Name,
+		LocationText: body.LocationText,
+		MapURL:       body.MapURL,
+		MealType:     body.MealType,
+	}
 }
 
 func (h *PlanRecordHandler) List(c *gin.Context) {
@@ -125,8 +169,13 @@ func (h *PlanRecordHandler) Create(c *gin.Context) {
 	if !ok {
 		return
 	}
-	input, _, ok := readRecordBody(c, p.kind, true)
+	body, ok := readRecordBody(c, p.kind)
 	if !ok {
+		return
+	}
+	input, err := body.createInput()
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 	record, err := h.usecase.Create(c.GetUint("userID"), p.travelID, p.planID, p.kind, input)
@@ -142,11 +191,11 @@ func (h *PlanRecordHandler) Update(c *gin.Context) {
 	if !ok {
 		return
 	}
-	_, patch, ok := readRecordBody(c, p.kind, false)
+	body, ok := readRecordBody(c, p.kind)
 	if !ok {
 		return
 	}
-	record, err := h.usecase.Update(c.GetUint("userID"), p.travelID, p.planID, p.recordID, p.kind, patch)
+	record, err := h.usecase.Update(c.GetUint("userID"), p.travelID, p.planID, p.recordID, p.kind, body.updateInput())
 	if err != nil {
 		responseUsecaseError(c, err)
 		return
