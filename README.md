@@ -38,6 +38,14 @@ Web と API を同じリポジトリで管理するモノレポです。ロー�
 
 各アプリの起動・開発手順は [Web README](apps/web/README.md) と [API README](apps/api/README.md) を参照してください。設計の詳細は [アーキテクチャ](ARCHITECTURE.md) にまとめています。
 
+## Issue・PRの作成
+
+GitHubの「Issues → New issue」で「開発タスク」を選び、背景・目的、対応内容、完了条件を記載してください。必要に応じて親Issue・関連Issue・着手依存も記載します。テンプレートは [開発タスク](.github/ISSUE_TEMPLATE/task.md) にあります。
+
+PRを新規作成すると、[PRテンプレート](.github/pull_request_template.md) が本文に自動入力されます。変更内容と目的が分かるタイトルを付け、概要・理由、変更内容、テスト・Lintのコマンドと結果、関連Issueを記載してください。未実行の確認は理由を明記し、そのPRで完了するIssueには `Closes #番号`、参照のみの場合は `Refs #番号` を使用します。任意の節が不要な場合は削除できます。
+
+テンプレートはデフォルトブランチへ取り込まれた後に利用できます。
+
 ## 今後の開発予定
 
 ## 新方針（2026-12-25）
