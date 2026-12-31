@@ -14,3 +14,7 @@ This project uses both Japanese and English.
 - Prioritize product quality and development productivity over English learning.
 
 These project-specific language rules take precedence over global language instructions.
+
+## Product Principles
+
+Follow [PRODUCT_CONCEPT.md](PRODUCT_CONCEPT.md) and Issue #1. Japanese-only UI, single-user-first, map-first, long-term travel-first. Prioritize Discover and Plan; defer Travel and Share features unless required by the planning MVP. Reuse existing architecture, preserve privacy and data portability, and review UI specifications before implementation.
