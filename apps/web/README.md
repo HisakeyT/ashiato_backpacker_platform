@@ -53,3 +53,7 @@ Referer・HTTP キャッシュを利用します。事前取得・オフライ�
 - 地図データの帰属: https://www.openstreetmap.org/copyright
 
 確認コマンド: `npm test`、`npm run lint`、`npm run build`。
+
+## 今後のUI方針（未実装）
+
+[プロダクトコンセプト](../../PRODUCT_CONCEPT.md) と #84/#85 に従う。日本語UI、地図と行程一覧の同期、PC横並び・スマホ地図上部。既存Leafletと帰属表示・タイル利用条件を維持する。
