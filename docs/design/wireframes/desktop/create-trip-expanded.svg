@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif">
+<title id="title">旅行の作成</title>
+<desc id="desc">旅行期間は未定・目安・日付指定。大人・子どもを別入力し、予算は旅行全体の上限。</desc>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="64" x2="1440" y2="64" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<path d="M 43 19 C 30 19,30 35,43 43 C 56 35,56 19,43 19 Z" fill="#285C4D"/>
+<circle cx="43" cy="28" r="4" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="68" y="39" fill="#285C4D" font-size="23" font-weight="700" text-anchor="start">Ashiato</text>
+<text x="220" y="39" fill="#58655D" font-size="16" font-weight="600" text-anchor="start">旅の構想</text>
+<text x="362" y="39" fill="#285C4D" font-size="16" font-weight="600" text-anchor="start">旅の計画</text>
+<line x1="362" y1="62" x2="442" y2="62" stroke="#285C4D" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1250" cy="32" r="17" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="1250" y="38" fill="#285C4D" font-size="13" font-weight="600" text-anchor="middle">旅</text>
+<text x="1280" y="38" fill="#202C28" font-size="14" font-weight="500" text-anchor="start">アカウント　⌄</text>
+<text x="400" y="102" fill="#285C4D" font-size="13" font-weight="600" text-anchor="start">‹ 自分の旅行</text>
+<text x="400" y="139" fill="#202C28" font-size="30" font-weight="700" text-anchor="start">旅行を作成</text>
+<text x="400" y="166" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">まずは旅の名前を決めましょう。</text>
+<rect x="400" y="182" width="640" height="640" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<text x="416" y="213" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">旅行名（必須）</text>
+<rect x="416" y="221" width="608" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="428" y="248" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">家族で世界一周</text>
+<text x="416" y="291" fill="#202C28" font-size="16" font-weight="700" text-anchor="start">詳細設定（任意）</text>
+<text x="1022" y="291" fill="#285C4D" font-size="20" font-weight="600" text-anchor="end">⌃</text>
+<text x="416" y="322" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">メモ（任意）</text>
+<rect x="416" y="330" width="608" height="46" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="428" y="358" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">行きたい場所を整理する。</text>
+<text x="416" y="406" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">旅行期間（任意）</text>
+<rect x="416" y="416" width="197.33333333333334" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="514.6666666666666" y="439.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">未定</text>
+<rect x="621.3333333333334" y="416" width="197.33333333333334" height="38" rx="8" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="720" y="439.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">目安の期間</text>
+<rect x="826.6666666666667" y="416" width="197.33333333333334" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="925.3333333333334" y="439.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">日付を指定</text>
+<text x="416" y="482" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">期間</text>
+<rect x="416" y="490" width="298" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="428" y="517" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">6</text>
+<text x="702" y="517" fill="#58655D" font-size="13" font-weight="400" text-anchor="end">か月</text>
+<text x="728" y="492" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">出発日・帰国日：未定</text>
+<text x="416" y="559" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">旅行人数（任意）</text>
+<text x="416" y="584" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">大人</text>
+<rect x="416" y="592" width="298" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="428" y="619" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">未入力</text>
+<text x="702" y="619" fill="#58655D" font-size="13" font-weight="400" text-anchor="end">人</text>
+<text x="726" y="584" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">子ども</text>
+<rect x="726" y="592" width="298" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="738" y="619" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">未入力</text>
+<text x="1012" y="619" fill="#58655D" font-size="13" font-weight="400" text-anchor="end">人</text>
+<text x="416" y="665" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">上限予算（任意・旅行全体）</text>
+<rect x="416" y="673" width="608" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="428" y="700" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">未入力</text>
+<text x="1012" y="700" fill="#58655D" font-size="13" font-weight="400" text-anchor="end">円 (JPY)</text>
+<rect x="416" y="748" width="72" height="25" rx="12" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="452" y="765" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">非公開</text>
+<text x="498" y="765" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">旅行は非公開で作成されます。</text>
+<rect x="796" y="838" width="114" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="853" y="864.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">キャンセル</text>
+<rect x="920" y="838" width="120" height="44" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="980" y="864.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">旅行を作成</text>
+</svg>

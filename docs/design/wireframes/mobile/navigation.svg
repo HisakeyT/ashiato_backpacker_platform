@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif">
+<title id="title">ナビゲーション</title>
+<desc id="desc">PCのグリッドとスマホのコンパクトな旅行カード。旅行一覧は認証後の既定画面。</desc>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="56" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<path d="M 27 16 C 14 16,14 32,27 40 C 40 32,40 16,27 16 Z" fill="#285C4D"/>
+<circle cx="27" cy="25" r="4" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="52" y="36" fill="#285C4D" font-size="23" font-weight="700" text-anchor="start">Ashiato</text>
+<line x1="352" y1="19" x2="372" y2="19" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<line x1="352" y1="27" x2="372" y2="27" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<line x1="352" y1="35" x2="372" y2="35" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<text x="16" y="97" fill="#202C28" font-size="24" font-weight="700" text-anchor="start">自分の旅行</text>
+<text x="16" y="122" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">3件の旅行</text>
+<rect x="16" y="138" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="166" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">旅行名で検索</text>
+<rect x="240" y="193" width="134" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="307" y="216.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">最終更新順 ⌄</text>
+<rect x="16" y="245" width="358" height="164" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<rect x="24" y="253" width="102" height="148" rx="8" fill="#DFEAE9" stroke="none" stroke-width="1"/>
+<polygon points="28.1,291.5 36.2,273.7 46.4,279.6 57.7,267.8 71.9,264.8 93.4,272.2 113.8,282.6 124.0,297.4 111.7,316.6 103.6,347.7 95.4,338.8 89.3,319.6 83.2,337.4 78.1,312.2 70.9,315.2 65.8,298.9 55.6,306.3 52.6,294.4 43.4,301.8 37.3,324.0 28.1,310.7" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polygon points="40.32,321.08 53.58,312.2 64.80000000000001,321.08 71.94,350.68 61.74,389.15999999999997 49.5,374.36 42.36,340.32" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polyline points="99.48,328.48 86.22,310.72 58.68,295.92 60.72,310.72" fill="none" stroke="#72847C" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="99.48" cy="328.48" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="86.22" cy="310.72" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="58.68" cy="295.92" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="60.72" cy="310.72" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="138" y="276" fill="#202C28" font-size="15" font-weight="700" text-anchor="start">家族で世界一周</text>
+<text x="138" y="299" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">1年（出発日未定）</text>
+<text x="138" y="321" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">4か国 ・ 4訪問先</text>
+<text x="138" y="344" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">上限  ¥10,000,000</text>
+<rect x="138" y="359" width="63" height="25" rx="12" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="169.5" y="376" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">計画中</text>
+<rect x="207" y="359" width="63" height="25" rx="12" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<text x="238.5" y="376" fill="#58655D" font-size="12" font-weight="600" text-anchor="middle">非公開</text>
+<text x="362" y="273" fill="#285C4D" font-size="20" font-weight="600" text-anchor="end">…</text>
+<rect x="16" y="419" width="358" height="164" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<rect x="24" y="427" width="102" height="148" rx="8" fill="#DFEAE9" stroke="none" stroke-width="1"/>
+<polygon points="28.1,465.5 36.2,447.7 46.4,453.6 57.7,441.8 71.9,438.8 93.4,446.2 113.8,456.6 124.0,471.4 111.7,490.6 103.6,521.7 95.4,512.8 89.3,493.6 83.2,511.4 78.1,486.2 70.9,489.2 65.8,472.9 55.6,480.3 52.6,468.4 43.4,475.8 37.3,498.0 28.1,484.7" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polygon points="40.32,495.08 53.58,486.2 64.80000000000001,495.08 71.94,524.6800000000001 61.74,563.16 49.5,548.36 42.36,514.3199999999999" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polyline points="99.48,502.48 86.22,484.72 58.68,469.92" fill="none" stroke="#72847C" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="99.48" cy="502.48" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="86.22" cy="484.72" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="58.68" cy="469.92" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="138" y="450" fill="#202C28" font-size="15" font-weight="700" text-anchor="start">世界一周・半年案</text>
+<text x="138" y="473" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">6か月（出発日未定）</text>
+<text x="138" y="495" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">3か国 ・ 3訪問先</text>
+<text x="138" y="518" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">上限  ¥6,000,000</text>
+<rect x="138" y="533" width="63" height="25" rx="12" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="169.5" y="550" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">計画中</text>
+<rect x="207" y="533" width="63" height="25" rx="12" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<text x="238.5" y="550" fill="#58655D" font-size="12" font-weight="600" text-anchor="middle">非公開</text>
+<text x="362" y="447" fill="#285C4D" font-size="20" font-weight="600" text-anchor="end">…</text>
+<rect x="16" y="593" width="358" height="164" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<rect x="24" y="601" width="102" height="148" rx="8" fill="#DFEAE9" stroke="none" stroke-width="1"/>
+<polygon points="28.1,639.5 36.2,621.7 46.4,627.6 57.7,615.8 71.9,612.8 93.4,620.2 113.8,630.6 124.0,645.4 111.7,664.6 103.6,695.7 95.4,686.8 89.3,667.6 83.2,685.4 78.1,660.2 70.9,663.2 65.8,646.9 55.6,654.3 52.6,642.4 43.4,649.8 37.3,672.0 28.1,658.7" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polygon points="40.32,669.08 53.58,660.2 64.80000000000001,669.08 71.94,698.6800000000001 61.74,737.16 49.5,722.36 42.36,688.3199999999999" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<circle cx="110.7" cy="675" r="3.5" fill="#285C4D" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="138" y="624" fill="#202C28" font-size="15" font-weight="700" text-anchor="start">台湾旅行</text>
+<text x="138" y="647" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">2027年8月10日〜15日</text>
+<text x="138" y="669" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">1か国 ・ 1訪問先</text>
+<text x="138" y="692" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">上限  未入力</text>
+<rect x="138" y="707" width="63" height="25" rx="12" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="169.5" y="724" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">計画中</text>
+<rect x="207" y="707" width="63" height="25" rx="12" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<text x="238.5" y="724" fill="#58655D" font-size="12" font-weight="600" text-anchor="middle">非公開</text>
+<text x="362" y="621" fill="#285C4D" font-size="20" font-weight="600" text-anchor="end">…</text>
+<rect x="0" y="768" width="390" height="76" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="768" x2="390" y2="768" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<rect x="16" y="780" width="358" height="48" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="195" y="808.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">＋ 旅行を作成</text>
+</svg>
