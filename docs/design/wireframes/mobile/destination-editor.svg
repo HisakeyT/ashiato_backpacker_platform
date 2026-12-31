@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif">
+<title id="title">訪問先を追加</title>
+<desc id="desc">場所検索と手入力、任意の滞在日数・予定日・プレーンテキストメモ。</desc>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="56" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="16" y="36" fill="#285C4D" font-size="24" font-weight="700" text-anchor="start">‹</text>
+<text x="44" y="36" fill="#202C28" font-size="19" font-weight="700" text-anchor="start">訪問先を追加</text>
+<text x="374" y="35" fill="#285C4D" font-size="13" font-weight="600" text-anchor="end">閉じる</text>
+<text x="16" y="82" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">場所を検索</text>
+<rect x="16" y="90" width="264" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="118" fill="#202C28" font-size="15" font-weight="400" text-anchor="start">バンコク</text>
+<rect x="290" y="90" width="84" height="44" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="332" y="116.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">検索</text>
+<rect x="16" y="144" width="358" height="56" rx="8" fill="#E5EDE6" stroke="#285C4D" stroke-width="1"/>
+<text x="28" y="166" fill="#202C28" font-size="15" font-weight="600" text-anchor="start">バンコク</text>
+<text x="28" y="186" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">タイ ・ 座標あり　✓ 選択中</text>
+<rect x="16" y="210" width="358" height="40" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="195" y="234.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">地図プレビューを表示  ⌄</text>
+<text x="16" y="277" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">訪問先名（必須）</text>
+<rect x="16" y="285" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="312" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">バンコク</text>
+<text x="16" y="355" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">国（任意）</text>
+<rect x="16" y="363" width="112" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="390" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">タイ</text>
+<text x="139" y="355" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">州（任意）</text>
+<rect x="139" y="363" width="112" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="151" y="390" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">未入力</text>
+<text x="262" y="355" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">都市（任意）</text>
+<rect x="262" y="363" width="112" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="274" y="390" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">バンコク</text>
+<text x="16" y="432" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">滞在期間（任意）</text>
+<rect x="16" y="442" width="100" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="66" y="465.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">未定</text>
+<rect x="125" y="442" width="120" height="38" rx="8" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="185" y="465.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">日数を指定</text>
+<rect x="254" y="442" width="120" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="314" y="465.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">日付を指定</text>
+<text x="16" y="508" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">滞在日数</text>
+<rect x="16" y="516" width="164" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="543" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">10</text>
+<text x="168" y="543" fill="#58655D" font-size="14" font-weight="400" text-anchor="end">日</text>
+<text x="16" y="590" fill="#202C28" font-size="14" font-weight="600" text-anchor="start">計画メモ（任意）</text>
+<rect x="16" y="598" width="358" height="86" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="626" fill="#202C28" font-size="14" font-weight="400" text-anchor="start">子どもと市場を巡る。</text>
+<text x="16" y="706" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">新しい訪問先はルートの末尾に追加します。</text>
+<rect x="0" y="768" width="390" height="76" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="768" x2="390" y2="768" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<rect x="16" y="780" width="112" height="48" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="72" y="808.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">キャンセル</text>
+<rect x="140" y="780" width="234" height="48" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="257" y="808.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">追加する</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif">
+<title id="title">旅行計画ダッシュボード</title>
+<desc id="desc">PC：旅行概要、訪問順の一覧と地図を横並びに配置した設計図。</desc>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="64" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="64" x2="1440" y2="64" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<path d="M 43 19 C 30 19,30 35,43 43 C 56 35,56 19,43 19 Z" fill="#285C4D" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="28" r="4" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="68" y="39" fill="#285C4D" font-size="23" font-weight="700" text-anchor="start">Ashiato</text>
+<text x="220" y="39" fill="#58655D" font-size="16" font-weight="600" text-anchor="start">旅の構想</text>
+<text x="362" y="39" fill="#285C4D" font-size="16" font-weight="600" text-anchor="start">旅の計画</text>
+<line x1="362" y1="62" x2="442" y2="62" stroke="#285C4D" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1250" cy="32" r="17" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="1250" y="38" fill="#285C4D" font-size="13" font-weight="600" text-anchor="middle">旅</text>
+<text x="1280" y="38" fill="#202C28" font-size="14" font-weight="500" text-anchor="start">アカウント　⌄</text>
+<text x="32" y="94" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">自分の旅行  ›  家族で世界一周</text>
+<text x="32" y="132" fill="#202C28" font-size="30" font-weight="700" text-anchor="start">家族で世界一周</text>
+<rect x="300" y="109" width="78" height="25" rx="12" fill="#E5EDE6" stroke="none" stroke-width="1"/>
+<text x="339" y="126" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">計画中</text>
+<rect x="389" y="109" width="78" height="25" rx="12" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="428" y="126" fill="#58655D" font-size="12" font-weight="600" text-anchor="middle">非公開</text>
+<text x="32" y="158" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">出発日：未定</text>
+<rect x="1260" y="108" width="148" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="1334" y="134.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">旅行の設定</text>
+<rect x="32" y="180" width="1376" height="72" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<text x="44" y="199" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">目標期間</text>
+<text x="44" y="219" fill="#202C28" font-size="21" font-weight="700" text-anchor="start">1年</text>
+<line x1="376" y1="194" x2="376" y2="238" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<text x="388" y="199" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">国数</text>
+<text x="388" y="219" fill="#202C28" font-size="21" font-weight="700" text-anchor="start">4か国</text>
+<line x1="720" y1="194" x2="720" y2="238" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<text x="732" y="199" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">登録済み滞在</text>
+<text x="732" y="219" fill="#202C28" font-size="21" font-weight="700" text-anchor="start">50日</text>
+<line x1="1064" y1="194" x2="1064" y2="238" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<text x="1076" y="199" fill="#58655D" font-size="12" font-weight="400" text-anchor="start">上限予算</text>
+<text x="1076" y="219" fill="#202C28" font-size="21" font-weight="700" text-anchor="start">¥10,000,000</text>
+<text x="32" y="288" fill="#202C28" font-size="22" font-weight="700" text-anchor="start">訪問ルート</text>
+<text x="32" y="316" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">4件の訪問先</text>
+<rect x="330" y="270" width="96" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="378" y="296.76" fill="#285C4D" font-size="14" font-weight="600" text-anchor="middle">並べ替え</text>
+<rect x="434" y="270" width="110" height="44" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="489" y="296.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">＋ 訪問先</text>
+<rect x="32" y="336" width="512" height="82" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<circle cx="55" cy="364" r="14" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="55" y="369" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="78" y="363" fill="#202C28" font-size="17" font-weight="700" text-anchor="start">バンコク</text>
+<text x="78" y="388" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">タイ ・ 10日</text>
+<text x="528" y="369" fill="#285C4D" font-size="21" font-weight="600" text-anchor="end">›</text>
+<rect x="32" y="430" width="512" height="82" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<circle cx="55" cy="458" r="14" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="55" y="463" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="78" y="457" fill="#202C28" font-size="17" font-weight="700" text-anchor="start">カトマンズ</text>
+<text x="78" y="482" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">ネパール ・ 14日</text>
+<text x="528" y="463" fill="#285C4D" font-size="21" font-weight="600" text-anchor="end">›</text>
+<rect x="32" y="524" width="512" height="82" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<circle cx="55" cy="552" r="14" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="55" y="557" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="78" y="551" fill="#202C28" font-size="17" font-weight="700" text-anchor="start">イスタンブール</text>
+<text x="78" y="576" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">トルコ ・ 12日</text>
+<text x="528" y="557" fill="#285C4D" font-size="21" font-weight="600" text-anchor="end">›</text>
+<rect x="32" y="618" width="512" height="82" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<circle cx="55" cy="646" r="14" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="55" y="651" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="78" y="645" fill="#202C28" font-size="17" font-weight="700" text-anchor="start">カイロ</text>
+<text x="78" y="670" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">エジプト ・ 14日</text>
+<text x="528" y="651" fill="#285C4D" font-size="21" font-weight="600" text-anchor="end">›</text>
+<defs><clipPath id="clip1"><rect x="564" y="270" width="844" height="598" rx="12"/></clipPath></defs>
+<g clip-path="url(#clip1)">
+<rect x="564" y="270" width="844" height="598" rx="0" fill="#DFEAE9" stroke="none" stroke-width="1"/>
+<line x1="-329.6470588235294" y1="270" x2="-329.6470588235294" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="-164.156862745098" y1="270" x2="-164.156862745098" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="1.3333333333333712" y1="270" x2="1.3333333333333712" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="166.8235294117647" y1="270" x2="166.8235294117647" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="332.3137254901961" y1="270" x2="332.3137254901961" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="497.80392156862746" y1="270" x2="497.80392156862746" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="663.2941176470588" y1="270" x2="663.2941176470588" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="828.7843137254902" y1="270" x2="828.7843137254902" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="994.2745098039215" y1="270" x2="994.2745098039215" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="1159.764705882353" y1="270" x2="1159.764705882353" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="1325.2549019607843" y1="270" x2="1325.2549019607843" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="1490.7450980392157" y1="270" x2="1490.7450980392157" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="1656.235294117647" y1="270" x2="1656.235294117647" y2="868" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="1043.4052287581699" x2="1408" y2="1043.4052287581699" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="933.0784313725491" x2="1408" y2="933.0784313725491" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="822.751633986928" x2="1408" y2="822.751633986928" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="712.4248366013072" x2="1408" y2="712.4248366013072" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="602.0980392156863" x2="1408" y2="602.0980392156863" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="491.7712418300654" x2="1408" y2="491.7712418300654" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="381.44444444444446" x2="1408" y2="381.44444444444446" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="564" y1="271.11764705882354" x2="1408" y2="271.11764705882354" stroke="#D2E0DF" stroke-width="0.7" stroke-linecap="round"/>
+<polygon points="-263.5,353.9 -136.6,320.8 28.9,315.2 188.9,370.4 304.7,398.0 370.9,453.2 244.1,524.9 216.5,574.5 144.8,618.6 205.4,662.8 233.0,668.3 144.8,602.1 45.5,552.5 -26.2,447.6 -109.0,392.5 -219.3,392.5" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="211.0,646.2 310.2,657.3 404.0,717.9 470.2,756.6 415.1,839.3 354.4,922.0 299.2,1015.8 255.1,949.6 238.5,811.7" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="365.4,260.1 553.0,287.7 503.3,370.4 398.5,375.9" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="608.1,513.8 613.6,464.2 679.8,425.6 746.0,414.5 784.7,326.3 867.4,315.2 988.8,326.3 1132.2,287.7 1308.7,309.7 1463.2,331.8 1595.6,348.3 1639.7,398.0 1529.4,431.1 1452.1,458.7 1380.4,497.3 1330.8,585.5 1264.6,613.1 1237.0,668.3 1248.0,712.4 1198.4,679.3 1187.3,613.1 1143.2,591.1 1093.6,662.8 1055.0,602.1 1010.8,574.5 977.7,624.2 906.0,640.7 861.9,546.9 817.8,491.8 729.5,469.7 696.4,513.8" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="569.5,530.4 690.9,508.3 773.6,530.4 850.8,541.4 900.5,646.2 944.6,651.7 900.5,784.1 845.3,877.9 768.1,905.5 712.9,844.8 646.7,717.9 580.5,646.2" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="1286.6,833.8 1347.3,789.7 1430.1,795.2 1507.3,850.3 1490.7,927.6 1408.0,905.5 1297.7,905.5" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="1380.4,524.9 1446.6,464.2 1463.2,486.3 1413.5,546.9" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="1187.3,684.8 1242.5,745.5 1352.8,756.6 1374.9,734.5 1286.6,712.4" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="1579.0,905.5 1650.7,922.0 1612.1,977.2 1579.0,955.1" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="922.6,784.1 939.1,850.3 900.5,855.8" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<polygon points="613.6,392.5 674.3,392.5 668.8,436.6 619.2,436.6" fill="#F0ECDD" stroke="#BCC8B8" stroke-width="1"/>
+<text x="751.5555555555555" y="397.9934640522876" fill="#738778" font-size="13" font-weight="400" text-anchor="middle">ヨーロッパ</text>
+<text x="690.875816993464" y="695.875816993464" fill="#738778" font-size="13" font-weight="400" text-anchor="middle">アフリカ</text>
+<text x="1170.797385620915" y="442.124183006536" fill="#738778" font-size="13" font-weight="400" text-anchor="middle">アジア</text>
+<polyline points="1217.7,636.3 1133.8,559.6 823.3,486.3 835.4,546.9" fill="none" stroke="#72847C" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="1217.6862745098038" cy="636.2993464052288" r="15" fill="#285C4D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1217.6862745098038" y="640.2993464052288" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="1238.6862745098038" y="641.2993464052288" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">バンコク</text>
+<circle cx="1133.8379084967319" cy="559.6222222222223" r="15" fill="#285C4D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1133.8379084967319" y="563.6222222222223" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="1154.8379084967319" y="564.6222222222223" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">カトマンズ</text>
+<circle cx="823.2679738562092" cy="486.2549019607843" r="15" fill="#285C4D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="823.2679738562092" y="490.2549019607843" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="802.2679738562092" y="491.2549019607843" fill="#202C28" font-size="13" font-weight="600" text-anchor="end">イスタンブール</text>
+<circle cx="835.4039215686275" cy="546.9346405228758" r="15" fill="#285C4D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="835.4039215686275" y="550.9346405228758" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="856.4039215686275" y="551.9346405228758" fill="#202C28" font-size="13" font-weight="600" text-anchor="start">カイロ</text>
+</g>
+<rect x="564" y="270" width="844" height="598" rx="12" fill="none" stroke="#DFE4DC" stroke-width="1"/>
+<rect x="1360" y="282" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="1378" y="306.12" fill="#285C4D" font-size="18" font-weight="600" text-anchor="middle">＋</text>
+<rect x="1360" y="322" width="36" height="36" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="1378" y="346.12" fill="#285C4D" font-size="18" font-weight="600" text-anchor="middle">−</text>
+<rect x="576" y="282" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="631" y="303.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">全体を表示</text>
+<rect x="572" y="840" width="150" height="20" rx="4" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="578" y="854" fill="#58655D" font-size="11" font-weight="400" text-anchor="start">┄ 訪問順の概略線</text>
+<rect x="1318" y="844" width="82" height="16" rx="3" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1396" y="856" fill="#58655D" font-size="10" font-weight="400" text-anchor="end">地図は概略図</text>
+</svg>

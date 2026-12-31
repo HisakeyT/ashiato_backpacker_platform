@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif">
+<title id="title">自分の旅行一覧</title>
+<desc id="desc">PCのグリッドとスマホのコンパクトな旅行カード。旅行一覧は認証後の既定画面。</desc>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#F8F6F1" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="56" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<path d="M 27 16 C 14 16,14 32,27 40 C 40 32,40 16,27 16 Z" fill="#285C4D"/>
+<circle cx="27" cy="25" r="4" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="52" y="36" fill="#285C4D" font-size="23" font-weight="700" text-anchor="start">Ashiato</text>
+<line x1="352" y1="19" x2="372" y2="19" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<line x1="352" y1="27" x2="372" y2="27" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<line x1="352" y1="35" x2="372" y2="35" stroke="#285C4D" stroke-width="2" stroke-linecap="round"/>
+<text x="16" y="97" fill="#202C28" font-size="24" font-weight="700" text-anchor="start">自分の旅行</text>
+<text x="16" y="122" fill="#58655D" font-size="13" font-weight="400" text-anchor="start">0件の旅行</text>
+<rect x="16" y="138" width="358" height="44" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="28" y="166" fill="#58655D" font-size="14" font-weight="400" text-anchor="start">旅行名で検索</text>
+<rect x="240" y="193" width="134" height="38" rx="8" fill="#FFFFFF" stroke="#58655D" stroke-width="1"/>
+<text x="307" y="216.08" fill="#285C4D" font-size="12" font-weight="600" text-anchor="middle">最終更新順 ⌄</text>
+<rect x="16" y="261" width="358" height="280" rx="12" fill="#FFFFFF" stroke="#DFE4DC" stroke-width="1"/>
+<rect x="112" y="297" width="166" height="72" rx="8" fill="#DFEAE9" stroke="none" stroke-width="1"/>
+<polygon points="118.6,315.7 131.9,307.1 148.5,310.0 166.8,304.2 190.0,302.8 224.9,306.4 258.1,311.4 274.7,318.6 254.8,328.0 241.5,343.1 228.2,338.8 218.2,329.4 208.3,338.0 200.0,325.8 188.4,327.2 180.1,319.3 163.5,322.9 158.5,317.2 143.5,320.8 133.6,331.6 118.6,325.1" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<polygon points="138.56,330.12 160.14,325.8 178.4,330.12 190.01999999999998,344.52 173.42000000000002,363.24 153.5,356.04 141.88,339.48" fill="#F0ECDD" stroke="#BBC7B8" stroke-width="0.8"/>
+<text x="195" y="410" fill="#202C28" font-size="18" font-weight="700" text-anchor="middle">旅行がまだありません</text>
+<text x="195" y="438" fill="#58655D" font-size="12" font-weight="400" text-anchor="middle">最初の旅を作成して計画を始めましょう。</text>
+<rect x="84" y="463" width="222" height="44" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="195" y="489.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">旅行を作成</text>
+<rect x="0" y="768" width="390" height="76" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<line x1="0" y1="768" x2="390" y2="768" stroke="#DFE4DC" stroke-width="1" stroke-linecap="round"/>
+<rect x="16" y="780" width="358" height="48" rx="8" fill="#285C4D" stroke="none" stroke-width="1"/>
+<text x="195" y="808.76" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">＋ 旅行を作成</text>
+</svg>
