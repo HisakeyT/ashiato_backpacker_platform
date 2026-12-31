@@ -1,17 +1,20 @@
 # プロダクトバックログ
 
-## 新方針（2026-12-25）
+## 開発ロードマップ（2027-01-01）
 
-開発者自身が長期旅行・世界一周を構想し、日常的に計画を更新できることを最初のMVPとする。公開・写真・SNSは後続。詳細・最新の順序は [#1](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/1) を正とする。
+最新の優先順位は [#1](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/1) を正とする。
 
-1. 既存PR #63〜#73を依存順にレビュー。認証 #41/#42/#53〜#57 と認可 #21 を公開前に完了。
-2. #36/#39/#76: 日付未定、滞在日数、ルート編集。#79で予定と実績の分離を設計。
-3. #8/#9/#11/#12/#13: 移動計画、人数、概算予算と実績の分離。
-4. #78/#77: 調査情報・訪問候補、計画複製・比較。
-5. #75/#80: スマホ、E2E、実際の世界一周計画で利用検証。ここまでが計画MVP。
-6. 旅行準備・実行・記録、公開・検索・コミュニティを段階的に追加。
+1. #83/#84: コンセプト・日本語UI設計。認証 #42/#53〜57 と認可 #21 を先行。
+2. #79/#39/#76/#85: 予定と実績の設計、日付未定のルート、地図中心のダッシュボード。
+3. #78: 訪問候補・調査情報。
+4. #8〜13/#77: 移動、概算予算、計画複製・比較。実績費用は後続。
+5. #86/#75/#80: データ出力、E2E、実際の世界一周計画で利用検証。ここまでが計画MVP。
+6. Travel: 旅行準備・実行・実績管理を出発前に整備・検証。
+7. Share: 公開・検索・経験の再利用。SNSは必要性を確認して追加。
 
-既存コピーは維持し、所有者専用の計画複製を別途追加する。初期予算は基準通貨の手入力とする。
+#41 は見送り済み。過去のPR一覧を未完了扱いしない。既存コピーと所有者専用複製を区別する。初期予算は基準通貨の手入力。期限は出発日確定後に設定する。
+
+[プロダクトコンセプト](PRODUCT_CONCEPT.md)
 
 ---
 
@@ -20,7 +23,7 @@
 
 旅の滞在期間と場所を記録し、地図で旅全体を見渡せるようにする。その後、滞在中の活動、移動、費用、写真、旅行記を加える。上から順に進め、実装に合わせてこの文書を更新する。
 
-優先順位の例外として、アカウント Issue #32 の子である [#41 JWT の有効期限修正](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/41) と [#42 Argon2id 共通化](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/42) は、他の機能に先行して進める。両者は独立して進められ、#32 のその他の項目をすべて前倒しするものではない。カテゴリ全体の優先順位は [#1 Product Backlog](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/1) を参照する。
+以下は旧仕様の履歴。#41 は見送り済みであり、現在の優先順位は上記を適用する。
 
 ## 現状の確認
 
@@ -44,8 +47,8 @@ Go のプラン作成・更新では旅行期間の両端を含めて検証し�
 
 ## 2. 旅行前の計画と旅行後の記録（[#36](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/36)）
 
-1. [ ] [#37](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/37): Plan の日付未定と旅行の `schedule_mode` を DB・モデルに導入する。
-2. [ ] [#38](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/38): モード別の日付検証と並べ替え API を実装する。
+1. [x] [#37](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/37): Plan の日付未定と旅行の `schedule_mode` を DB・モデルに導入する。
+2. [x] [#38](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/38): モード別の日付検証と並べ替え API を実装する。
 3. [ ] [#39](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/39): 計画中の Plan 入力と並べ替え UI を実装する。
 4. [ ] [#40](https://github.com/HisakeyT/ashiato_backpacker_platform/issues/40): 記録への切替と公開時の状態表示を実装する。
 
