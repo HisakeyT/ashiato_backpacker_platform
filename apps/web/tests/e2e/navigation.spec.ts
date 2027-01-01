@@ -50,3 +50,13 @@ test("protected routes restore pathname, query and hash after login", async ({ p
   await page.getByRole("button", { name: "ログイン", exact: true }).click();
   await expect(page).toHaveURL("/travels/new?source=test#form");
 });
+
+test("a rejected session removes private content and asks for login", async ({ page }) => {
+  await signIn(page);
+  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toBeVisible();
+  await page.route("**/api/travels/1", (route) => route.fulfill({ status: 401, json: {} }));
+  await page.goto("/travels/1");
+  await expect(page).toHaveURL("/login");
+  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("token"))).toBeNull();
+});

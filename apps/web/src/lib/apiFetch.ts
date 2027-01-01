@@ -1,6 +1,8 @@
 import camelcaseKeys from "camelcase-keys";
 import snakecaseKeys from "snakecase-keys";
 
+export const authenticationEvents = new EventTarget();
+
 type HTTPMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 
 type ApiFetchOptions = {
@@ -38,6 +40,10 @@ export const apiFetch = async <T>(path: string, options: ApiFetchOptions): Promi
     headers: createHeaders(options),
     body: body ? JSON.stringify(snakecaseKeys(body, { deep: true })) : undefined,
   });
+
+  if (response.status === 401 && options.token) {
+    authenticationEvents.dispatchEvent(new CustomEvent("unauthorized", { detail: options.token }));
+  }
 
   if (!response.ok) {
     throw new ApiError(method, path, response.status);
