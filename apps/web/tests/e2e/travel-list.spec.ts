@@ -29,3 +29,23 @@ test("search and sort support an empty result and clearing the condition", async
   await page.getByRole("button", { name: "検索条件を解除" }).click();
   await expect(page.getByRole("article")).toHaveCount(3);
 });
+
+test("loading and errors are distinct from an empty list and retry recovers", async ({ page }) => {
+  const pending = Promise.withResolvers<void>();
+  await page.route("**/api/travels", async (route) => { await pending.promise; await route.fulfill({ status: 500, json: {} }); });
+  await page.goto("/travels");
+  await expect(page.getByRole("status")).toContainText("旅行を読込中");
+  await expect(page.getByText("0件の旅行", { exact: true })).toHaveCount(0);
+  pending.resolve();
+  await expect(page.getByRole("alert")).toContainText("旅行を取得できませんでした");
+  await page.route("**/api/travels", (route) => route.fulfill({ json: [] }));
+  await page.getByRole("button", { name: "再試行", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "旅行がまだありません" })).toBeVisible();
+});
+
+test("an empty list provides a link to create the first travel", async ({ page }) => {
+  await page.route("**/api/travels", (route) => route.fulfill({ json: [] }));
+  await page.goto("/travels");
+  await page.getByRole("link", { name: "最初の旅行を作成" }).click();
+  await expect(page).toHaveURL("/travels/new");
+});

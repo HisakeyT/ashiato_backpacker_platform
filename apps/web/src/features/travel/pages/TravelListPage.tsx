@@ -7,6 +7,7 @@ import { useAuth } from "../../../app/providers/useAuth";
 import { TravelCard } from "../TravelCard";
 import { type TravelSort, selectTravels } from "../travelList";
 import { TravelListControls } from "../TravelListControls";
+import { TravelListState } from "../TravelListState";
 import { useTravelList } from "../useTravelList";
 
 const CreateTravel = () => (
@@ -54,7 +55,7 @@ const TravelListHeader = ({ count }: { count?: number }) => (
 
 export const TravelListPage = () => {
   const { token } = useAuth();
-  const { travels, previews, status } = useTravelList(token);
+  const { travels, previews, status, reload } = useTravelList(token);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<TravelSort>("updated");
   const visible = selectTravels(travels, query, sort);
@@ -75,8 +76,7 @@ export const TravelListPage = () => {
           <Button onClick={() => setQuery("")}>検索条件を解除</Button>
         </Box>
       )}
-      {status === "loading" && <Typography component="output">旅行を読込中…</Typography>}
-      {status === "error" && <Typography role="alert">旅行を取得できませんでした</Typography>}
+      <TravelListState status={status} empty={!travels.length} onRetry={reload} />
       <Box
         sx={{
           display: "grid",
