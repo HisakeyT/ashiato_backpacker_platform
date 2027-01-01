@@ -6,6 +6,7 @@ import { PageContainer } from "../../components/layout/PageContainer";
 
 import { useAuth } from "../../app/providers/useAuth";
 import type { LoginLocationState } from "./types";
+import { loginDestination } from "./loginDestination";
 
 type LoginFormProps = {
   email: string;
@@ -24,21 +25,21 @@ const LoginForm = ({
 }: LoginFormProps) => (
   <>
     <TextField
-      label="Email"
+      label="メールアドレス"
       type="email"
       value={email}
       onChange={(event) => onEmailChange(event.target.value)}
       fullWidth
     />
     <TextField
-      label="Password"
+      label="パスワード"
       type="password"
       value={password}
       onChange={(event) => onPasswordChange(event.target.value)}
       fullWidth
     />
     <Button variant="contained" type="button" fullWidth onClick={onSubmit}>
-      Login
+      ログイン
     </Button>
   </>
 );
@@ -65,7 +66,7 @@ export function LoginPage() {
     try {
       await login(email, password);
 
-      navigate(state?.from || "/", { replace: true });
+      navigate(loginDestination(state?.from), { replace: true });
     } catch (error) {
       console.error(error);
     }
@@ -83,7 +84,7 @@ export function LoginPage() {
         }}
       >
         <Typography variant="h4" component="h1">
-          Login
+          ログイン
         </Typography>
 
         <LoginForm

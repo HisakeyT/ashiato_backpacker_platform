@@ -5,6 +5,7 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { PageContainer } from "../../components/layout/PageContainer";
 
 import { useFlash } from "../../app/providers/useFlash";
+import { useAuth } from "../../app/providers/useAuth";
 import { ApiError } from "../../lib/apiFetch";
 import { register } from "./repository";
 
@@ -23,14 +24,14 @@ type RegistrationFieldsProps = {
 const RegistrationFields = ({ values, onChange }: RegistrationFieldsProps) => (
   <>
     <TextField
-      label="Nickname"
+      label="ニックネーム"
       value={values.nickname}
       onChange={(e) => onChange("nickname", e.target.value)}
       required
       fullWidth
     />
     <TextField
-      label="Email"
+      label="メールアドレス"
       type="email"
       value={values.email}
       onChange={(e) => onChange("email", e.target.value)}
@@ -38,7 +39,7 @@ const RegistrationFields = ({ values, onChange }: RegistrationFieldsProps) => (
       fullWidth
     />
     <TextField
-      label="Password"
+      label="パスワード"
       type="password"
       value={values.password}
       onChange={(e) => onChange("password", e.target.value)}
@@ -46,7 +47,7 @@ const RegistrationFields = ({ values, onChange }: RegistrationFieldsProps) => (
       fullWidth
     />
     <TextField
-      label="Password (confirm)"
+      label="パスワード（確認）"
       type="password"
       value={values.passwordConfirmation}
       onChange={(e) => onChange("passwordConfirmation", e.target.value)}
@@ -94,7 +95,7 @@ const RegistrationForm = ({
       sx={{ maxWidth: 480, mx: "auto", display: "flex", flexDirection: "column", gap: 2 }}
     >
       <Typography variant="h4" component="h1">
-        Register
+        新規登録
       </Typography>
       {error && <Alert severity="error">{error}</Alert>}
       <RegistrationFields values={values} onChange={onChange} />
@@ -106,8 +107,24 @@ const RegistrationForm = ({
   </PageContainer>
 );
 
-export function RegisterPage() {
+const useRegistrationCompletion = () => {
   const { showFlash } = useFlash();
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  return async (email: string, password: string) => {
+    try {
+      await login(email, password);
+      showFlash("登録が完了しました");
+      navigate("/travels", { replace: true });
+    } catch {
+      showFlash("登録が完了しました。ログインしてください");
+      navigate("/login", { replace: true });
+    }
+  };
+};
+
+export function RegisterPage() {
+  const completeRegistration = useRegistrationCompletion();
   const [values, setValues] = useState({
     nickname: "",
     email: "",
@@ -116,8 +133,6 @@ export function RegisterPage() {
   });
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const navigate = useNavigate();
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -128,8 +143,7 @@ export function RegisterPage() {
     setIsSubmitting(true);
     try {
       await register(values);
-      showFlash("登録が完了しました。ログインしてください");
-      navigate("/login");
+      await completeRegistration(values.email, values.password);
     } catch (e) {
       setError(registrationError(e));
     } finally {
