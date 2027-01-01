@@ -5,6 +5,7 @@ import { formatPeriod } from "../travelPlan/format";
 import type { TravelPlan } from "../travelPlan/types";
 import { scheduleLabel } from "./scheduleLabel";
 import { TravelCardMenu } from "./TravelCardMenu";
+import { travelDateLabel } from "./travelList";
 import { createTravelPreview, visitSummary } from "./travelPreview";
 import { TravelRoutePreview } from "./TravelRoutePreview";
 import type { Travel } from "./types";
@@ -58,7 +59,7 @@ const TravelCardContent = ({ travel, plans }: Omit<Props, "onDeleted">) => (
       {travel.title}
     </Typography>
     <Typography variant="body2" color="text.secondary">
-      {formatPeriod(travel.startDate, travel.endDate)}
+      {formatPeriod(travelDateLabel(travel.startDate), travelDateLabel(travel.endDate))}
     </Typography>
     <VisitDetails plans={plans} />
     <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mt: "auto" }}>
@@ -74,7 +75,7 @@ const TravelCardContent = ({ travel, plans }: Omit<Props, "onDeleted">) => (
       color="text.secondary"
       sx={{ display: { xs: "none", sm: "block" } }}
     >
-      {travel.updatedAt.slice(0, 10)} 更新
+      {travelDateLabel(travel.updatedAt)} 更新
     </Typography>
   </CardContent>
 );

@@ -12,3 +12,10 @@ export const selectTravels = (travels: Travel[], query: string, sort: TravelSort
           ? a.title.localeCompare(b.title, "ja", { numeric: true })
           : Date.parse(b.updatedAt) - Date.parse(a.updatedAt)) || a.id - b.id,
     );
+
+export const travelDateLabel = (value: string): string => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "未入力"
+    : new Intl.DateTimeFormat("ja-JP", { dateStyle: "long", timeZone: "Asia/Tokyo" }).format(date);
+};
