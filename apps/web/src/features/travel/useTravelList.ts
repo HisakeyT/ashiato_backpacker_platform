@@ -55,8 +55,19 @@ export const useTravelList = (token: string | null) => {
     };
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Explicit retry refetches even when the token is unchanged.
   }, [token, attempt]);
+  const retryPreview = async (id: number) => {
+    if (!token) return;
+    setData((current) => {
+      const previews = { ...current.previews };
+      delete previews[id];
+      return { ...current, previews };
+    });
+    const plans = await getTravelPlans(token, id).catch(() => null);
+    setData((current) => ({ ...current, previews: { ...current.previews, [id]: plans } }));
+  };
   return {
     ...data,
+    retryPreview,
     reload: () => {
       setData({ travels: [], previews: {}, status: "loading" });
       setAttempt((current) => current + 1);

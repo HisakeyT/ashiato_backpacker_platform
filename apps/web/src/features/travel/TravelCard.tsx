@@ -1,4 +1,13 @@
-import { Box, Card, CardActionArea, CardContent, Chip, Skeleton, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Card,
+  CardActionArea,
+  CardContent,
+  Chip,
+  Skeleton,
+  Typography,
+} from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 import { formatPeriod } from "../travelPlan/format";
@@ -10,7 +19,12 @@ import { createTravelPreview, visitSummary } from "./travelPreview";
 import { TravelRoutePreview } from "./TravelRoutePreview";
 import type { Travel } from "./types";
 
-type Props = { travel: Travel; plans?: TravelPlan[] | null; onDeleted: (id: number) => void };
+type Props = {
+  travel: Travel;
+  plans?: TravelPlan[] | null;
+  onDeleted: (id: number) => void;
+  onRetryPreview: (id: number) => void;
+};
 
 const VisitDetails = ({ plans }: Pick<Props, "plans">) => {
   if (plans === undefined)
@@ -40,7 +54,7 @@ const VisitDetails = ({ plans }: Pick<Props, "plans">) => {
   );
 };
 
-const TravelCardContent = ({ travel, plans }: Omit<Props, "onDeleted">) => (
+const TravelCardContent = ({ travel, plans }: Pick<Props, "travel" | "plans">) => (
   <CardContent
     sx={{
       width: { xs: "70%", sm: "100%" },
@@ -80,7 +94,7 @@ const TravelCardContent = ({ travel, plans }: Omit<Props, "onDeleted">) => (
   </CardContent>
 );
 
-export const TravelCard = ({ travel, plans, onDeleted }: Props) => (
+export const TravelCard = ({ travel, plans, onDeleted, onRetryPreview }: Props) => (
   <Card
     component="article"
     aria-label={travel.title}
@@ -101,12 +115,19 @@ export const TravelCard = ({ travel, plans, onDeleted }: Props) => (
       <Box sx={{ width: { xs: "30%", sm: "100%" }, p: 1, flexShrink: 0 }}>
         {plans ? (
           <TravelRoutePreview plans={plans} />
+        ) : plans === null ? (
+          <Box sx={{ minHeight: 158, bgcolor: "action.hover", borderRadius: 2 }} />
         ) : (
-          <Skeleton variant="rounded" height={158} animation={plans === null ? false : "pulse"} />
+          <Skeleton variant="rounded" height={158} />
         )}
       </Box>
       <TravelCardContent travel={travel} plans={plans} />
     </CardActionArea>
+    {plans === null && (
+      <Button fullWidth onClick={() => onRetryPreview(travel.id)}>
+        訪問先を再取得
+      </Button>
+    )}
     <TravelCardMenu travel={travel} onDeleted={onDeleted} />
   </Card>
 );

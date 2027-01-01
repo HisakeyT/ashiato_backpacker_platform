@@ -92,3 +92,14 @@ test("failed deletion preserves the dialog and retry removes only the selected t
   await expect(page.getByRole("article")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "自分の旅行", exact: true })).toBeFocused();
 });
+
+test("a failed preview stays unknown and can be retried without losing the travel", async ({ page }) => {
+  await page.route("**/api/travels/1/plans", (route) => route.fulfill({ status: 500, json: {} }));
+  await page.goto("/travels");
+  const card = page.getByRole("article", { name: "家族で世界一周", exact: true });
+  await expect(card.getByText("訪問先を取得できませんでした")).toBeVisible();
+  await expect(card.getByText("0か国・0訪問先")).toHaveCount(0);
+  await page.route("**/api/travels/1/plans", (route) => route.fulfill({ json: [] }));
+  await card.getByRole("button", { name: "訪問先を再取得", exact: true }).click();
+  await expect(card.getByText("0か国・0訪問先")).toBeVisible();
+});

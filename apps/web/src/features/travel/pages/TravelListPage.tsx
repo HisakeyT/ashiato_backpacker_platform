@@ -65,7 +65,7 @@ const gridSx = {
 
 export const TravelListPage = () => {
   const { token } = useAuth();
-  const { travels, previews, status, reload, remove } = useTravelList(token);
+  const { travels, previews, status, reload, remove, retryPreview } = useTravelList(token);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<TravelSort>("updated");
   const visible = selectTravels(travels, query, sort);
@@ -98,6 +98,7 @@ export const TravelListPage = () => {
             travel={travel}
             plans={previews[travel.id]}
             onDeleted={onDeleted}
+            onRetryPreview={retryPreview}
           />
         ))}
       </Box>
