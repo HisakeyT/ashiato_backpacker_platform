@@ -1,31 +1,109 @@
-import { Card, CardActionArea, CardContent, Chip, Typography } from "@mui/material";
+import { Box, Card, CardActionArea, CardContent, Chip, Skeleton, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 
 import { formatPeriod } from "../travelPlan/format";
+import type { TravelPlan } from "../travelPlan/types";
+import { scheduleLabel } from "./scheduleLabel";
+import { createTravelPreview, visitSummary } from "./travelPreview";
+import { TravelRoutePreview } from "./TravelRoutePreview";
 import type { Travel } from "./types";
 
-type Props = {
-  travel: Travel;
-};
+type Props = { travel: Travel; plans?: TravelPlan[] | null };
 
-export const TravelCard = ({ travel }: Props) => {
+const VisitDetails = ({ plans }: Pick<Props, "plans">) => {
+  if (plans === undefined)
+    return (
+      <Typography variant="body2" color="text.secondary">
+        訪問先を読込中…
+      </Typography>
+    );
+  if (plans === null)
+    return (
+      <Typography variant="body2" color="error">
+        訪問先を取得できませんでした
+      </Typography>
+    );
+  const { missing } = createTravelPreview(plans);
   return (
-    <Card className="TravelCard" sx={{ height: "100%" }}>
-      <CardActionArea component={RouterLink} to={`/travels/${travel.id}`} sx={{ height: "100%" }}>
-        <CardContent>
-          <Typography variant="h6" gutterBottom>
-            {travel.title}
-          </Typography>
-          <Typography variant="body2" color="text.secondary" gutterBottom>
-            {formatPeriod(travel.startDate, travel.endDate)}
-          </Typography>
-          <Chip
-            size="small"
-            label={travel.isPublic ? "公開" : "非公開"}
-            color={travel.isPublic ? "primary" : "default"}
-          />
-        </CardContent>
-      </CardActionArea>
-    </Card>
+    <>
+      <Typography variant="body2" color="text.secondary">
+        {visitSummary(plans)}
+      </Typography>
+      {!!missing && (
+        <Typography variant="caption" color="text.secondary">
+          座標なし{missing}件
+        </Typography>
+      )}
+    </>
   );
 };
+
+const TravelCardContent = ({ travel, plans }: Props) => (
+  <CardContent
+    sx={{
+      width: { xs: "70%", sm: "100%" },
+      minWidth: 0,
+      p: 1.5,
+      display: "flex",
+      flexDirection: "column",
+      gap: 0.75,
+    }}
+  >
+    <Typography
+      variant="h5"
+      component="h2"
+      sx={{ fontSize: { xs: "1rem", sm: "1.25rem" }, overflowWrap: "anywhere", pr: 3 }}
+    >
+      {travel.title}
+    </Typography>
+    <Typography variant="body2" color="text.secondary">
+      {formatPeriod(travel.startDate, travel.endDate)}
+    </Typography>
+    <VisitDetails plans={plans} />
+    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mt: "auto" }}>
+      <Chip
+        size="small"
+        label={scheduleLabel(travel.scheduleMode)}
+        sx={{ bgcolor: "action.selected", color: "primary.main" }}
+      />
+      <Chip size="small" label={travel.isPublic ? "公開" : "非公開"} />
+    </Box>
+    <Typography
+      variant="caption"
+      color="text.secondary"
+      sx={{ display: { xs: "none", sm: "block" } }}
+    >
+      {travel.updatedAt.slice(0, 10)} 更新
+    </Typography>
+  </CardContent>
+);
+
+export const TravelCard = ({ travel, plans }: Props) => (
+  <Card
+    component="article"
+    aria-label={travel.title}
+    className="TravelCard"
+    sx={{ height: "100%", position: "relative" }}
+  >
+    <CardActionArea
+      component={RouterLink}
+      to={`/travels/${travel.id}`}
+      aria-label={travel.title}
+      sx={{
+        height: "100%",
+        display: "flex",
+        flexDirection: { xs: "row", sm: "column" },
+        alignItems: "stretch",
+      }}
+    >
+      <Box sx={{ width: { xs: "30%", sm: "100%" }, p: 1, flexShrink: 0 }}>
+        {plans ? (
+          <TravelRoutePreview plans={plans} />
+        ) : (
+          <Skeleton variant="rounded" height={158} animation={plans === null ? false : "pulse"} />
+        )}
+      </Box>
+      <TravelCardContent travel={travel} plans={plans} />
+    </CardActionArea>
+  </Card>
+);
