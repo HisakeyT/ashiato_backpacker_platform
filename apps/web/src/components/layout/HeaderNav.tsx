@@ -59,52 +59,64 @@ const NavigationLinks = ({
     </>
   );
 
-export const DesktopNav = ({ isAuthenticated, nickname, onLogout }: HeaderNavProps) => {
+const DesktopAccount = ({ nickname, onLogout }: Pick<HeaderNavProps, "nickname" | "onLogout">) => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const closeMenu = () => setAnchorEl(null);
   return (
-    <Box
-      component="nav"
-      aria-label="メインナビゲーション"
-      sx={{ display: { xs: "none", md: "flex" }, flex: 1, alignItems: "center", gap: 2 }}
-    >
-      <NavigationLinks isAuthenticated={isAuthenticated} />
-      {isAuthenticated && (
-        <Box sx={{ ml: "auto" }}>
-          <Button
-            aria-haspopup="menu"
-            aria-controls={anchorEl ? "account-menu" : undefined}
-            aria-expanded={Boolean(anchorEl)}
-            onClick={(event) => setAnchorEl(event.currentTarget)}
-            endIcon={<ExpandMoreIcon />}
-          >
-            アカウント
-          </Button>
-          <Menu
-            id="account-menu"
-            anchorEl={anchorEl}
-            open={Boolean(anchorEl)}
-            onClose={closeMenu}
-            slotProps={{ list: { "aria-label": "アカウント" } }}
-          >
-            <Typography sx={{ px: 2, py: 1, maxWidth: 280, overflowWrap: "anywhere" }}>
-              {nickname}
-            </Typography>
-            <Divider />
-            <MenuItem
-              onClick={() => {
-                closeMenu();
-                onLogout();
-              }}
-            >
-              ログアウト
-            </MenuItem>
-          </Menu>
-        </Box>
-      )}
+    <Box sx={{ ml: "auto" }}>
+      <Button
+        aria-haspopup="menu"
+        aria-controls={anchorEl ? "account-menu" : undefined}
+        aria-expanded={Boolean(anchorEl)}
+        onClick={(event) => setAnchorEl(event.currentTarget)}
+        endIcon={<ExpandMoreIcon />}
+      >
+        アカウント
+      </Button>
+      <Menu
+        id="account-menu"
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={closeMenu}
+        slotProps={{ list: { "aria-label": "アカウント" } }}
+      >
+        <Typography
+          component="li"
+          role="presentation"
+          sx={{ px: 2, py: 1, maxWidth: 280, overflowWrap: "anywhere", listStyle: "none" }}
+        >
+          {nickname}
+        </Typography>
+        <Divider component="li" />
+        <MenuItem
+          onClick={() => {
+            closeMenu();
+            onLogout();
+          }}
+        >
+          ログアウト
+        </MenuItem>
+      </Menu>
     </Box>
   );
 };
+
+export const DesktopNav = ({ isAuthenticated, nickname, onLogout }: HeaderNavProps) => (
+  <Box
+    component="nav"
+    aria-label="メインナビゲーション"
+    sx={{
+      display: { xs: "none", md: "flex" },
+      flex: 1,
+      alignItems: "center",
+      justifyContent: isAuthenticated ? "flex-start" : "flex-end",
+      gap: 2,
+    }}
+  >
+    <NavigationLinks isAuthenticated={isAuthenticated} />
+    {isAuthenticated && <DesktopAccount nickname={nickname} onLogout={onLogout} />}
+  </Box>
+);
 
 const MobileAccount = ({ nickname, onLogout }: Pick<HeaderNavProps, "nickname" | "onLogout">) => (
   <>
