@@ -99,14 +99,14 @@ export const TravelCard = ({ travel, plans, onDeleted, onRetryPreview }: Props) 
     component="article"
     aria-label={travel.title}
     className="TravelCard"
-    sx={{ height: "100%", position: "relative" }}
+    sx={{ height: "100%", position: "relative", display: "flex", flexDirection: "column" }}
   >
     <CardActionArea
       component={RouterLink}
       to={`/travels/${travel.id}`}
       aria-label={travel.title}
       sx={{
-        height: "100%",
+        flex: 1,
         display: "flex",
         flexDirection: { xs: "row", sm: "column" },
         alignItems: "stretch",

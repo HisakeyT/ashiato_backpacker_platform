@@ -28,7 +28,7 @@ export function AppLayout() {
         <Container
           className="AppLayout__content"
           component="main"
-          maxWidth="lg"
+          maxWidth={pathname.pathname === "/travels" ? "xl" : "lg"}
           sx={{ flex: 1, py: { xs: 2, md: 3 }, px: { xs: 2, md: 3 } }}
         >
           <Outlet />

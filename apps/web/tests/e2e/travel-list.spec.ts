@@ -103,3 +103,10 @@ test("a failed preview stays unknown and can be retried without losing the trave
   await card.getByRole("button", { name: "訪問先を再取得", exact: true }).click();
   await expect(card.getByText("0か国・0訪問先")).toBeVisible();
 });
+
+test("the travel grid follows the approved desktop content width", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/travels");
+  await expect(page.getByRole("article")).toHaveCount(3);
+  expect(await page.getByRole("article").first().evaluate((card) => Math.round(card.getBoundingClientRect().left))).toBe(80);
+});
