@@ -9,13 +9,11 @@ type Props = {
   children: ReactNode;
 };
 
-const restoreSession = async (): Promise<User | null> => {
-  const savedToken = localStorage.getItem("token");
+const restoreSession = async (savedToken: string | null): Promise<User | null> => {
   if (!savedToken) return null;
   try {
     return await getMe(savedToken);
   } catch {
-    localStorage.removeItem("token");
     return null;
   }
 };
@@ -41,10 +39,16 @@ const useRestoredSession = () => {
 
   useEffect(() => {
     let active = true;
-    void restoreSession().then((restoredUser) => {
+    const savedToken = localStorage.getItem("token");
+    void restoreSession(savedToken).then((restoredUser) => {
       if (!active) return;
-      setUser(restoredUser);
-      if (!restoredUser) setToken(null);
+      if (localStorage.getItem("token") === savedToken) {
+        setUser(restoredUser);
+        if (!restoredUser) {
+          localStorage.removeItem("token");
+          setToken(null);
+        }
+      }
       setIsLoading(false);
     });
     return () => {

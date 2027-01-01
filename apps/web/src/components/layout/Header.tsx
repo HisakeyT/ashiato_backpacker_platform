@@ -2,7 +2,6 @@ import { AppBar, Box, Toolbar, Typography } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../app/providers/useAuth";
-import logoMark from "../../assets/logo-mark.png";
 import { SERVICE_NAME } from "../../constants/site.ts";
 import { DesktopNav, MobileNav } from "./HeaderNav";
 
@@ -41,7 +40,7 @@ export function Header() {
         >
           <Box
             component="img"
-            src={logoMark}
+            src="/favicon-256.png"
             alt=""
             sx={{ width: 32, height: 32, objectFit: "contain" }}
           />

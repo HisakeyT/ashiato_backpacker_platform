@@ -139,3 +139,16 @@ test("header fits narrow screens and enlarged text", async ({ page }) => {
   await page.addStyleTag({ content: "html { font-size: 200%; }" });
   expect(await page.locator("header").evaluate((header) => header.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("a stale session response cannot clear a later successful login", async ({ page }) => {
+  const pending = Promise.withResolvers<void>();
+  await page.addInitScript(() => localStorage.setItem("token", "stale-session"));
+  await page.route("**/api/users/me", async (route) => {
+    await pending.promise;
+    await route.fulfill({ status: 401, json: {} });
+  });
+  await signIn(page);
+  pending.resolve();
+  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("token"))).toBe("test-session");
+});
