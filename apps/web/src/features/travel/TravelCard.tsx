@@ -4,11 +4,12 @@ import { Link as RouterLink } from "react-router-dom";
 import { formatPeriod } from "../travelPlan/format";
 import type { TravelPlan } from "../travelPlan/types";
 import { scheduleLabel } from "./scheduleLabel";
+import { TravelCardMenu } from "./TravelCardMenu";
 import { createTravelPreview, visitSummary } from "./travelPreview";
 import { TravelRoutePreview } from "./TravelRoutePreview";
 import type { Travel } from "./types";
 
-type Props = { travel: Travel; plans?: TravelPlan[] | null };
+type Props = { travel: Travel; plans?: TravelPlan[] | null; onDeleted: (id: number) => void };
 
 const VisitDetails = ({ plans }: Pick<Props, "plans">) => {
   if (plans === undefined)
@@ -38,7 +39,7 @@ const VisitDetails = ({ plans }: Pick<Props, "plans">) => {
   );
 };
 
-const TravelCardContent = ({ travel, plans }: Props) => (
+const TravelCardContent = ({ travel, plans }: Omit<Props, "onDeleted">) => (
   <CardContent
     sx={{
       width: { xs: "70%", sm: "100%" },
@@ -78,7 +79,7 @@ const TravelCardContent = ({ travel, plans }: Props) => (
   </CardContent>
 );
 
-export const TravelCard = ({ travel, plans }: Props) => (
+export const TravelCard = ({ travel, plans, onDeleted }: Props) => (
   <Card
     component="article"
     aria-label={travel.title}
@@ -105,5 +106,6 @@ export const TravelCard = ({ travel, plans }: Props) => (
       </Box>
       <TravelCardContent travel={travel} plans={plans} />
     </CardActionArea>
+    <TravelCardMenu travel={travel} onDeleted={onDeleted} />
   </Card>
 );

@@ -54,11 +54,11 @@ test("protected routes restore pathname, query and hash after login", async ({ p
 
 test("a rejected session removes private content and asks for login", async ({ page }) => {
   await signIn(page);
-  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "自分の旅行" })).toBeVisible();
   await page.route("**/api/travels/1", (route) => route.fulfill({ status: 401, json: {} }));
   await page.goto("/travels/1");
   await expect(page).toHaveURL("/login");
-  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "自分の旅行" })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("token"))).toBeNull();
 });
 
@@ -104,7 +104,7 @@ test("restoring a rejected session never reveals protected content", async ({ pa
     await route.fulfill({ status: 401, json: {} });
   });
   await page.goto("/travels");
-  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "自分の旅行" })).toHaveCount(0);
   await expect(page).toHaveURL("/login");
 });
 
@@ -149,6 +149,6 @@ test("a stale session response cannot clear a later successful login", async ({ 
   });
   await signIn(page);
   pending.resolve();
-  await expect(page.getByRole("heading", { name: `${user.nickname}の旅行記` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "自分の旅行" })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("token"))).toBe("test-session");
 });

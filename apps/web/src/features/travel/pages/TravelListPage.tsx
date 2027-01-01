@@ -42,7 +42,7 @@ const TravelListHeader = ({ count }: { count?: number }) => (
     sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, mb: 3 }}
   >
     <Box>
-      <Typography variant="h4" component="h1">
+      <Typography variant="h4" component="h1" id="travel-list-heading" tabIndex={-1}>
         自分の旅行
       </Typography>
       <Typography variant="body2" color="text.secondary">
@@ -53,12 +53,26 @@ const TravelListHeader = ({ count }: { count?: number }) => (
   </Box>
 );
 
+const gridSx = {
+  display: "grid",
+  gap: { xs: 1.5, sm: 2 },
+  gridTemplateColumns: {
+    xs: "minmax(0, 1fr)",
+    sm: "repeat(2, minmax(0, 1fr))",
+    lg: "repeat(3, minmax(0, 1fr))",
+  },
+};
+
 export const TravelListPage = () => {
   const { token } = useAuth();
-  const { travels, previews, status, reload } = useTravelList(token);
+  const { travels, previews, status, reload, remove } = useTravelList(token);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<TravelSort>("updated");
   const visible = selectTravels(travels, query, sort);
+  const onDeleted = (id: number) => {
+    remove(id);
+    requestAnimationFrame(() => document.getElementById("travel-list-heading")?.focus());
+  };
   return (
     <Box
       className="TravelListPage"
@@ -77,19 +91,14 @@ export const TravelListPage = () => {
         </Box>
       )}
       <TravelListState status={status} empty={!travels.length} onRetry={reload} />
-      <Box
-        sx={{
-          display: "grid",
-          gap: { xs: 1.5, sm: 2 },
-          gridTemplateColumns: {
-            xs: "minmax(0, 1fr)",
-            sm: "repeat(2, minmax(0, 1fr))",
-            lg: "repeat(3, minmax(0, 1fr))",
-          },
-        }}
-      >
+      <Box sx={gridSx}>
         {visible.map((travel) => (
-          <TravelCard key={travel.id} travel={travel} plans={previews[travel.id]} />
+          <TravelCard
+            key={travel.id}
+            travel={travel}
+            plans={previews[travel.id]}
+            onDeleted={onDeleted}
+          />
         ))}
       </Box>
     </Box>

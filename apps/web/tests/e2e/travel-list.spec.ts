@@ -49,3 +49,46 @@ test("an empty list provides a link to create the first travel", async ({ page }
   await page.getByRole("link", { name: "最初の旅行を作成" }).click();
   await expect(page).toHaveURL("/travels/new");
 });
+
+async function openDeletion(page: import("@playwright/test").Page) {
+  await page.getByRole("button", { name: "家族で世界一周のメニュー", exact: true }).click();
+  await page.getByRole("menuitem", { name: "削除", exact: true }).click();
+  await expect(page.getByRole("dialog")).toContainText("訪問先");
+}
+
+test("card menus restore keyboard focus and settings use the existing route", async ({ page }) => {
+  await page.goto("/travels");
+  const trigger = page.getByRole("button", { name: "家族で世界一周のメニュー", exact: true });
+  await trigger.press("Enter");
+  await expect(page).toHaveURL("/travels");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.getByRole("menuitem", { name: "設定", exact: true }).click();
+  await expect(page).toHaveURL("/travels/1/edit");
+});
+
+test("deletion requires confirmation and cancellation keeps the card", async ({ page }) => {
+  let deletions = 0;
+  await page.route("**/api/travels/1", (route) => { deletions++; return route.fulfill({ status: 204 }); });
+  await page.goto("/travels");
+  await openDeletion(page);
+  await expect(page.getByRole("dialog")).toContainText("記録");
+  await page.getByRole("button", { name: "キャンセル", exact: true }).click();
+  await expect(page.getByRole("button", { name: "家族で世界一周のメニュー", exact: true })).toBeFocused();
+  await expect(page.getByRole("article")).toHaveCount(3);
+  expect(deletions).toBe(0);
+});
+
+test("failed deletion preserves the dialog and retry removes only the selected travel", async ({ page }) => {
+  await page.route("**/api/travels/1", (route) => route.fulfill({ status: 500, json: {} }));
+  await page.goto("/travels");
+  await openDeletion(page);
+  await page.getByRole("button", { name: "削除する", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("article", { includeHidden: true })).toHaveCount(3);
+  await page.route("**/api/travels/1", (route) => route.fulfill({ status: 204 }));
+  await page.getByRole("button", { name: "削除する", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "自分の旅行", exact: true })).toBeFocused();
+});
