@@ -1,9 +1,12 @@
 import AddIcon from "@mui/icons-material/Add";
 import { Box, Button, Typography } from "@mui/material";
+import { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { useAuth } from "../../../app/providers/useAuth";
 import { TravelCard } from "../TravelCard";
+import { type TravelSort, selectTravels } from "../travelList";
+import { TravelListControls } from "../TravelListControls";
 import { useTravelList } from "../useTravelList";
 
 const CreateTravel = () => (
@@ -52,6 +55,9 @@ const TravelListHeader = ({ count }: { count?: number }) => (
 export const TravelListPage = () => {
   const { token } = useAuth();
   const { travels, previews, status } = useTravelList(token);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<TravelSort>("updated");
+  const visible = selectTravels(travels, query, sort);
   return (
     <Box
       className="TravelListPage"
@@ -62,6 +68,13 @@ export const TravelListPage = () => {
       }}
     >
       <TravelListHeader count={status === "ready" ? travels.length : undefined} />
+      <TravelListControls query={query} sort={sort} onQuery={setQuery} onSort={setSort} />
+      {status === "ready" && !visible.length && !!travels.length && (
+        <Box sx={{ py: 4, textAlign: "center" }}>
+          <Typography component="output">条件に一致する旅行がありません</Typography>
+          <Button onClick={() => setQuery("")}>検索条件を解除</Button>
+        </Box>
+      )}
       {status === "loading" && <Typography component="output">旅行を読込中…</Typography>}
       {status === "error" && <Typography role="alert">旅行を取得できませんでした</Typography>}
       <Box
@@ -75,7 +88,7 @@ export const TravelListPage = () => {
           },
         }}
       >
-        {travels.map((travel) => (
+        {visible.map((travel) => (
           <TravelCard key={travel.id} travel={travel} plans={previews[travel.id]} />
         ))}
       </Box>
