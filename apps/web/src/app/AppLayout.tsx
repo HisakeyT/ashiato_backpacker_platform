@@ -15,19 +15,7 @@ export function AppLayout() {
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        background: `
-          radial-gradient(
-            circle at 10% 20%,
-            rgba(76, 104, 78, 0.08),
-            transparent 30%
-          ),
-          radial-gradient(
-            circle at 90% 80%,
-            rgba(180, 140, 90, 0.08),
-            transparent 30%
-          ),
-          #f7f4ec
-        `,
+        bgcolor: "background.default",
       }}
     >
       <Header />
@@ -41,7 +29,7 @@ export function AppLayout() {
           className="AppLayout__content"
           component="main"
           maxWidth="lg"
-          sx={{ flex: 1, py: 4 }}
+          sx={{ flex: 1, py: { xs: 2, md: 3 }, px: { xs: 2, md: 3 } }}
         >
           <Outlet />
         </Container>

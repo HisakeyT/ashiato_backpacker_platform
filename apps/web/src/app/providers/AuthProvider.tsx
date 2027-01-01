@@ -2,36 +2,66 @@ import { type ReactNode, useEffect, useState } from "react";
 
 import { getMe, login as loginApi } from "../../features/auth/repository";
 import type { User } from "../../features/auth/types";
+import { authenticationEvents } from "../../lib/apiFetch";
 import { AuthContext } from "./AuthContext";
 
 type Props = {
   children: ReactNode;
 };
 
-const restoreSession = async (): Promise<User | null> => {
-  const savedToken = localStorage.getItem("token");
+const restoreSession = async (savedToken: string | null): Promise<User | null> => {
   if (!savedToken) return null;
   try {
     return await getMe(savedToken);
   } catch {
-    localStorage.removeItem("token");
     return null;
   }
 };
 
-export function AuthProvider({ children }: Props) {
+const useSessionExpiry = (token: string | null, logout: () => void) => {
+  useEffect(() => {
+    const handleUnauthorized = (event: Event) => {
+      if (
+        (event as CustomEvent<string>).detail === token &&
+        localStorage.getItem("token") === token
+      )
+        logout();
+    };
+    authenticationEvents.addEventListener("unauthorized", handleUnauthorized);
+    return () => authenticationEvents.removeEventListener("unauthorized", handleUnauthorized);
+  }, [token, logout]);
+};
+
+const useRestoredSession = () => {
   const [token, setToken] = useState<string | null>(localStorage.getItem("token"));
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const isAuthenticated = user !== null;
 
   useEffect(() => {
-    void restoreSession().then((restoredUser) => {
-      setUser(restoredUser);
-      if (!restoredUser) setToken(null);
+    let active = true;
+    const savedToken = localStorage.getItem("token");
+    void restoreSession(savedToken).then((restoredUser) => {
+      if (!active) return;
+      if (localStorage.getItem("token") === savedToken) {
+        setUser(restoredUser);
+        if (!restoredUser) {
+          localStorage.removeItem("token");
+          setToken(null);
+        }
+      }
       setIsLoading(false);
     });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  return { token, setToken, user, setUser, isLoading };
+};
+
+export function AuthProvider({ children }: Props) {
+  const { token, setToken, user, setUser, isLoading } = useRestoredSession();
+  const isAuthenticated = user !== null;
 
   const login = async (email: string, password: string) => {
     const result = await loginApi({
@@ -51,6 +81,8 @@ export function AuthProvider({ children }: Props) {
     setToken(null);
     setUser(null);
   };
+
+  useSessionExpiry(token, logout);
 
   return (
     <AuthContext.Provider
