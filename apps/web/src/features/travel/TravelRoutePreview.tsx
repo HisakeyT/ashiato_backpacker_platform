@@ -22,6 +22,7 @@ export const TravelRoutePreview = ({ plans }: { plans: TravelPlan[] }) => {
         <svg
           viewBox="0 0 360 160"
           width="100%"
+          height="100%"
           role="img"
           aria-label="概略ルート（実経路ではありません）"
         >

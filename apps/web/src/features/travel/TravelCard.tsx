@@ -59,6 +59,7 @@ const TravelCardContent = ({ travel, plans }: Pick<Props, "travel" | "plans">) =
     sx={{
       width: { xs: "70%", sm: "100%" },
       minWidth: 0,
+      flex: 1,
       p: 1.5,
       display: "flex",
       flexDirection: "column",
@@ -110,9 +111,17 @@ export const TravelCard = ({ travel, plans, onDeleted, onRetryPreview }: Props) 
         display: "flex",
         flexDirection: { xs: "row", sm: "column" },
         alignItems: "stretch",
+        justifyContent: "flex-start",
       }}
     >
-      <Box sx={{ width: { xs: "30%", sm: "100%" }, p: 1, flexShrink: 0 }}>
+      <Box
+        sx={{
+          width: { xs: "30%", sm: "100%" },
+          height: { xs: "auto", sm: 174 },
+          p: 1,
+          flexShrink: 0,
+        }}
+      >
         {plans ? (
           <TravelRoutePreview plans={plans} />
         ) : plans === null ? (
