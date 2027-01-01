@@ -4,8 +4,8 @@ import { Link as RouterLink, useNavigate } from "react-router-dom";
 
 import { PageContainer } from "../../components/layout/PageContainer";
 
-import { useFlash } from "../../app/providers/useFlash";
 import { useAuth } from "../../app/providers/useAuth";
+import { useFlash } from "../../app/providers/useFlash";
 import { ApiError } from "../../lib/apiFetch";
 import { register } from "./repository";
 

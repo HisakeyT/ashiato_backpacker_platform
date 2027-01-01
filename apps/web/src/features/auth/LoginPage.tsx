@@ -5,8 +5,8 @@ import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import { PageContainer } from "../../components/layout/PageContainer";
 
 import { useAuth } from "../../app/providers/useAuth";
-import type { LoginLocationState } from "./types";
 import { loginDestination } from "./loginDestination";
+import type { LoginLocationState } from "./types";
 
 type LoginFormProps = {
   email: string;
